@@ -1,24 +1,33 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include <unistd.h>
 #include <sys/wait.h>
 
-int main(int argc, char *argv[]) {
-  int n = atoi(argv[1]);
-  for (int i = 1; i <= n; i++) {
-    if (i < n) {
-      printf("%d ", i);
-    } else {
-      printf("%d\n", i);
+int main() {
+  char word[4097];
+  int count = 0;
+
+  while (scanf("%4096s", word) == 1) {
+    count++;
+
+    pid_t pid = fork();
+
+    if (pid == 0) {
+      continue;
     }
-    fflush(stdout);
-    if (i < n) {
-      pid_t pid = fork();
-      if (pid != 0) {
-        wait(NULL);
-        return 0;
+
+    if (pid > 0) {
+      int status;
+      wait(&status);
+
+      if (WIFEXITED(status)) {
+        count += WEXITSTATUS(status);
       }
+
+      return count > 255 ? 255 : count;
     }
+
+    return 1;
   }
-  return 0;
+
+  return count;
 }
