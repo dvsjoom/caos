@@ -7,3 +7,4 @@ extern void sum(int N, const int *A, const int *B, int *R);
 Функция вычисляет значения $R_i = A_i + B_i$ для всех $0 <= i < N$.
 
 Память для хранения массива-результата уже выделена.
+make test
