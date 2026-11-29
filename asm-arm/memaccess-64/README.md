@@ -8,3 +8,4 @@ int sum(int x0, size_t N, int *X)
 Функция должная вычислять значение $x0 + \sum_{0 <= i < N} x_i$
 
 Обратите внимание на то, что тип `int` имеет размер 32 бит, а тип `size_t` - 64 бит.
+make test LINARO_SYSROOT_AARCH64=/usr/aarch64-linux-gnu
