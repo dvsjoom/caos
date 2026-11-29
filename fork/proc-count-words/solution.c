@@ -1,33 +1,40 @@
+
 #include <stdio.h>
 #include <unistd.h>
 #include <sys/wait.h>
+#include <stdlib.h>
 
-int main() {
+int count_words(void) {
   char word[4097];
-  int count = 0;
 
-  while (scanf("%4096s", word) == 1) {
-    count++;
+  if (scanf("%4096s", word) != 1)
+    return 0;
 
-    pid_t pid = fork();
+  pid_t pid = fork();
 
-    if (pid == 0) {
-      continue;
-    }
+  if (pid < 0)
+    return -1;
 
-    if (pid > 0) {
-      int status;
-      wait(&status);
-
-      if (WIFEXITED(status)) {
-        count += WEXITSTATUS(status);
-      }
-
-      return count > 255 ? 255 : count;
-    }
-
-    return 1;
+  if (pid == 0) {
+    int result = count_words();
+    _exit(result);
   }
 
-  return count;
+  int status;
+  waitpid(pid, &status, 0);
+
+  if (!WIFEXITED(status))
+    return -1;
+
+  return 1 + WEXITSTATUS(status);
+}
+
+int main(void) {
+  int count = count_words();
+
+  if (count < 0)
+    return 1;
+
+  printf("%d\n", count);
+  return 0;
 }
