@@ -30,7 +30,6 @@ void skip() {
     pos++;
 }
 
-
 int word(const char *w) {
   skip();
   int n = strlen(w);
